@@ -2,154 +2,427 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Website Belajar HTML</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIKAB - Absensi Santri</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #f1f5f9;
-      color: #1e293b;
-    }
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+}
 
-    header {
-      background: #0f172a;
-      color: white;
-      padding: 20px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+header {
+  background: #0f172a;
+  color: white;
+  padding: 22px 6%;
+}
 
-    header h2 {
-      color: #38bdf8;
-    }
+header h1 {
+  color: #38bdf8;
+  margin-bottom: 6px;
+}
 
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin-left: 20px;
-    }
+.container {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
 
-    .hero {
-      background: linear-gradient(135deg, #0f172a, #2563eb);
-      color: white;
-      text-align: center;
-      padding: 100px 20px;
-    }
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px #0000000d;
+}
 
-    .hero h1 {
-      font-size: 42px;
-      margin-bottom: 20px;
-    }
+h2 {
+  margin-bottom: 18px;
+}
 
-    .hero p {
-      font-size: 18px;
-      margin-bottom: 30px;
-    }
+.form {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
 
-    .button {
-      display: inline-block;
-      background: #38bdf8;
-      color: #0f172a;
-      padding: 14px 28px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: bold;
-    }
+.form-group {
+  flex: 1;
+  min-width: 180px;
+}
 
-    .content {
-      padding: 60px 8%;
-      text-align: center;
-    }
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
 
-    .content h2 {
-      margin-bottom: 15px;
-    }
+input, select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 15px;
+}
 
-    .cards {
-      display: flex;
-      gap: 20px;
-      margin-top: 30px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
 
-    .card {
-      background: white;
-      padding: 30px;
-      border-radius: 12px;
-      flex: 1;
-      min-width: 220px;
-      max-width: 300px;
-      box-shadow: 0 4px 15px #00000010;
-    }
+.stat {
+  padding: 20px;
+  background: white;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 3px 12px #0000000d;
+}
 
-    .card h3 {
-      color: #2563eb;
-      margin-bottom: 12px;
-    }
+.stat h3 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
 
-    footer {
-      background: #0f172a;
-      color: white;
-      text-align: center;
-      padding: 25px;
-      margin-top: 40px;
-    }
-  </style>
+.hadir { color: #16a34a; }
+.izin { color: #2563eb; }
+.sakit { color: #d97706; }
+.alpa { color: #dc2626; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+th, td {
+  padding: 13px 10px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+}
+
+th {
+  background: #f8fafc;
+}
+
+.status-select {
+  min-width: 115px;
+  padding: 8px;
+}
+
+button {
+  border: none;
+  border-radius: 7px;
+  padding: 12px 18px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+.btn-primary {
+  background: #2563eb;
+  color: white;
+}
+
+.btn-secondary {
+  background: #0f172a;
+  color: white;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+.search {
+  margin-top: 15px;
+  max-width: 350px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #64748b;
+}
+
+@media(max-width: 650px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card {
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 550px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <h2>Belajar HTML</h2>
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#tentang">Tentang</a>
-      <a href="#materi">Materi</a>
-    </nav>
-  </header>
+<header>
+  <h1>SIKAB</h1>
+  <p>Sistem Informasi Kuttab Baitul Izzah</p>
+</header>
 
-  <section class="hero" id="home">
-    <h1>Selamat Datang!</h1>
-    <button id="tombolSalam">Klik saya</button> <p id="hasilSalam"></p>
-    <p>Belajar membuat website dari dasar hingga mahir.</p>
-    <a href="#materi" class="button">Mulai Belajar</a>
-  </section>
+<div class="container">
 
-  <section class="content" id="tentang">
-    <h2>Tentang Website Ini</h2>
-    <p>Website ini dibuat sebagai latihan pertama belajar HTML, CSS, dan JavaScript.</p>
+  <div class="card">
+    <h2>Absensi Harian Santri</h2>
 
-    <div class="cards" id="materi">
-      <div class="card">
-        <h3>HTML</h3>
-        <p>Mempelajari struktur dan kerangka halaman website.</p>
+    <div class="form">
+      <div class="form-group">
+        <label>Pilih Kelas</label>
+        <select id="kelas" onchange="gantiKelas()">
+          <option value="Tsaalits Alif">Tsaalits Alif</option>
+          <option value="Tsaani Ba">Tsaani Ba</option>
+          <option value="Awwal">Awwal</option>
+        </select>
       </div>
 
-      <div class="card">
-        <h3>CSS</h3>
-        <p>Mengatur warna, desain, dan tampilan website.</p>
-      </div>
-
-      <div class="card">
-        <h3>JavaScript</h3>
-        <p>Membuat website menjadi interaktif.</p>
+      <div class="form-group">
+        <label>Tanggal</label>
+        <input type="date" id="tanggal">
       </div>
     </div>
-  </section>
+  </div>
 
-  <footer>
-    <p>© 2026 Belajar HTML. Dibuat dengan semangat belajar.</p>
-  </footer>
-<script> const tombol = document.getElementById('tombolSalam'); const hasil = document.getElementById('hasilSalam'); tombol.addEventListener('click', function() {   hasil.textContent = 'Halo! JavaScript sudah jalan.'; }); </script>
+  <div class="stats">
+    <div class="stat">
+      <h3 id="total" >0</h3>
+      <p>Total Santri</p>
+    </div>
+
+    <div class="stat">
+      <h3 class="hadir" id="jHadir">0</h3>
+      <p>Hadir</p>
+    </div>
+
+    <div class="stat">
+      <h3 class="izin" id="jIzin">0</h3>
+      <p>Izin</p>
+    </div>
+
+    <div class="stat">
+      <h3 class="alpa" id="jAlpa">0</h3>
+      <p>Alpa</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Daftar Santri</h2>
+
+    <input
+      type="text"
+      id="cari"
+      class="search"
+      placeholder="Cari nama santri..."
+      oninput="tampilkanSantri()"
+    >
+
+    <table>
+      <thead>
+        <tr>
+          <th>No.</th>
+          <th>Nama Santri</th>
+          <th>Status Kehadiran</th>
+        </tr>
+      </thead>
+
+      <tbody id="daftarSantri"></tbody>
+    </table>
+
+    <button class="btn-primary" onclick="simpanAbsensi()">
+      Simpan Absensi
+    </button>
+
+    <button class="btn-secondary" onclick="resetAbsensi()">
+      Reset
+    </button>
+  </div>
+
+  <div class="card">
+    <h2>Informasi</h2>
+    <p id="pesan">Silakan isi absensi santri.</p>
+  </div>
+
+</div>
+
+<footer>
+  © 2026 SIKAB - Kuttab Baitul Izzah
+</footer>
+
+<script>
+
+const dataSantri = {
+  "Tsaalits Alif": [
+    "Ahmad",
+    "Abdullah",
+    "Abdurrahman",
+    "Aisyah",
+    "Fatimah"
+  ],
+
+  "Tsaani Ba": [
+    "Ali",
+    "Hasan",
+    "Husain",
+    "Maryam"
+  ],
+
+  "Awwal": [
+    "Umar",
+    "Utsman",
+    "Khadijah",
+    "Zainab"
+  ]
+};
+
+let absensi = {};
+
+const tanggal = document.getElementById("tanggal");
+
+tanggal.value = new Date().toLocaleDateString(
+  "en-CA",
+  { timeZone: "Asia/Makassar" }
+);
+
+function kunciData() {
+  return tanggal.value + "_" +
+    document.getElementById("kelas").value;
+}
+
+function gantiKelas() {
+  tampilkanSantri();
+}
+
+function tampilkanSantri() {
+
+  const kelas = document.getElementById("kelas").value;
+  const daftar = document.getElementById("daftarSantri");
+  const pencarian = document.getElementById("cari").value.toLowerCase();
+
+  daftar.innerHTML = "";
+
+  dataSantri[kelas]
+    .filter(nama => nama.toLowerCase().includes(pencarian))
+    .forEach((nama, index) => {
+
+      const status = absensi[kunciData()]?.[nama] || "Hadir";
+
+      daftar.innerHTML += `
+        <tr>
+          <td>${index + 1}</td>
+          <td>${nama}</td>
+          <td>
+            <select class="status-select"
+              onchange="ubahStatus('${nama}', this.value)">
+              <option value="Hadir" ${status === "Hadir" ? "selected" : ""}>Hadir</option>
+              <option value="Izin" ${status === "Izin" ? "selected" : ""}>Izin</option>
+              <option value="Sakit" ${status === "Sakit" ? "selected" : ""}>Sakit</option>
+              <option value="Alpa" ${status === "Alpa" ? "selected" : ""}>Alpa</option>
+            </select>
+          </td>
+        </tr>
+      `;
+
+    });
+
+  hitungRekap();
+}
+
+function ubahStatus(nama, status) {
+
+  const kunci = kunciData();
+
+  if (!absensi[kunci]) {
+    absensi[kunci] = {};
+  }
+
+  absensi[kunci][nama] = status;
+
+  hitungRekap();
+}
+
+function hitungRekap() {
+
+  const kelas = document.getElementById("kelas").value;
+  const daftar = dataSantri[kelas];
+
+  let hadir = 0;
+  let izin = 0;
+  let sakit = 0;
+  let alpa = 0;
+
+  daftar.forEach(nama => {
+
+    const status = absensi[kunciData()]?.[nama] || "Hadir";
+
+    if (status === "Hadir") hadir++;
+    if (status === "Izin") izin++;
+    if (status === "Sakit") sakit++;
+    if (status === "Alpa") alpa++;
+
+  });
+
+  document.getElementById("total").textContent = daftar.length;
+  document.getElementById("jHadir").textContent = hadir;
+  document.getElementById("jIzin").textContent = izin;
+  document.getElementById("jAlpa").textContent = alpa;
+
+  document.getElementById("pesan").textContent =
+    "Santri sakit: " + sakit + " orang.";
+}
+
+function simpanAbsensi() {
+
+  localStorage.setItem(
+    "absensiSikab",
+    JSON.stringify(absensi)
+  );
+
+  document.getElementById("pesan").textContent =
+    "Absensi berhasil disimpan di browser ini.";
+
+  alert("Absensi berhasil disimpan!");
+}
+
+function resetAbsensi() {
+
+  if (confirm("Yakin ingin menghapus absensi kelas dan tanggal ini?")) {
+
+    delete absensi[kunciData()];
+
+    tampilkanSantri();
+
+    document.getElementById("pesan").textContent =
+      "Absensi berhasil direset.";
+
+  }
+}
+
+const tersimpan = localStorage.getItem("absensiSikab");
+
+if (tersimpan) {
+  absensi = JSON.parse(tersimpan);
+}
+
+tanggal.addEventListener("change", tampilkanSantri);
+
+tampilkanSantri();
+
+</script>
+
 </body>
 </html>
